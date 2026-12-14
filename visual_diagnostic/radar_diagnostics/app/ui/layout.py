@@ -23,6 +23,7 @@ from app.ui.live_stream import LiveStreamView
 from app.ui.reports_view import ReportsView
 from app.ui.settings_view import SettingsView
 from app.ui.space_game_view import SpaceGameView
+from app.ui.calibration_recording import CalibrationRecordingView
 
 
 # Deliberately loaded after existing styles.css, so the new shell can override
@@ -348,7 +349,12 @@ class AppLayout:
             "subtitle": "Play the Space Game embedded in this dashboard.",
             "icon": "sports_esports",
         },
-        "reports": {
+                "calibration": {
+            "title": "Calibration & Recording",
+            "subtitle": "Record HW settings, comms status, and analyze calibration/verification results.",
+            "icon": "radar",
+        },
+"reports": {
             "title": "Reports & Exports",
             "subtitle": "Generate laboratory diagnostics HTML summaries and export measurement CSVs.",
             "icon": "description",
@@ -388,6 +394,7 @@ class AppLayout:
             on_update=self._on_data_updated,
         )
         self.reports_view = ReportsView(self.session_manager)
+        self.calibration_view = CalibrationRecordingView(self.session_manager, self.recording_manager)
         self.space_game_view = SpaceGameView()
         self.settings_view = SettingsView(
             self.session_manager,
@@ -504,6 +511,9 @@ class AppLayout:
                         self.comparison_view.render()
                     with ui.column().classes("w-full gap-4 min-w-0 items-stretch") as self.view_containers["reports"]:
                         self.reports_view.render()
+                    with ui.column().classes("w-full gap-4 min-w-0 items-stretch") as self.view_containers["calibration"]:
+                        self.calibration_view.render()
+
                     with ui.column().classes("w-full gap-4 min-w-0 items-stretch") as self.view_containers["settings"]:
                         self.settings_view.render()
 
@@ -638,3 +648,4 @@ class AppLayout:
         self.file_diag_view.refresh()
         self.comparison_view.refresh()
         self.reports_view.refresh()
+        if hasattr(self, 'calibration_view'): self.calibration_view.refresh()

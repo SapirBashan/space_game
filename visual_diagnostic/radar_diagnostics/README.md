@@ -1,6 +1,6 @@
 # PSP Radar Diagnostics (Developer Documentation)
 
-This repository contains the source code for the **PSP (Phase Synchronized Processing) Radar Diagnostics** platform. This document is intended for **Developers, Contributors, and Build Engineers**. 
+This repository contains the source code for the **PSP (Phase Synchronized Processing) Radar Diagnostics** platform. This document is intended for **Developers, Contributors, and Build Engineers**.
 
 If you are an end-user looking for instructions on how to use the compiled `.exe` application, please refer to the **`USER_GUIDE.md`**.
 
@@ -35,18 +35,32 @@ pip install -r requirements.txt
 To run the NiceGUI web server locally with auto-reload enabled:
 
 ```bash
+cd /workspace/visual_diagnostic/radar_diagnostics
+source .venv/bin/activate
 python run_app.py --port 8080 --host 0.0.0.0 --reload
 ```
-Navigate to `http://localhost:8080` in your browser.
+Navigate to `https://8080-sbashan.cluster-agkzb7vgpbbz6vazjv2jvtsove.cloudworkstations.dev` in your browser.
 
 ### 3. Launching the Mock TCP Server
-To develop the Live Stream features without physical radar hardware, use the included Mock Server. 
+To develop the Live Stream features without physical radar hardware, use the included Mock Server.
 
 Open a *second terminal*:
 ```bash
+cd /workspace/visual_diagnostic/radar_diagnostics
 source .venv/bin/activate
 python run_mock_server.py --port 8765 --rate 1.0 --mode AMP
+python run_mock_server.py --port 8765 --rate 1.0 --mode PHASE
+python run_mock_server.py --port 8765 --rate 1.0 --mode NOISE
+python run_mock_server.py --port 8765 --rate 1.0 --mode MIXED
+
 ```
+
+**Supported `--mode` options:**
+* `AMP` - Amplitude data
+* `PHASE` - Phase data
+* `NOISE` - Noise floor data
+* `MIXED` - Alternates between data types
+
 *Note: The mock server generates synthetic 256x64 matrices and simulates dead elements, noise spikes, and phase jumps.*
 
 ### 4. Running Automated Tests
@@ -59,7 +73,7 @@ pytest
 
 ## 📦 Building Executables
 
-We use PyInstaller to compile the source code into standalone executables for Linux and Windows. 
+We use PyInstaller to compile the source code into standalone executables for Linux and Windows.
 
 To automate the build process, a helper script is located in the root workspace.
 
@@ -77,7 +91,7 @@ cd /workspace
 
 > [!IMPORTANT]
 > **Windows Cross-Compilation Constraint:**
-> Because this environment is an air-gapped Ubuntu container, native Windows `.exe` compilation via PyInstaller is not possible here. 
+> Because this environment is an air-gapped Ubuntu container, native Windows `.exe` compilation via PyInstaller is not possible here.
 > To generate the Windows `.exe`, a developer must download the `Windows_Build_Kit.tar.gz`, extract it to their local Windows `C:\` drive, and run the `Build_Windows_Executables.bat` script provided inside.
 
 ---

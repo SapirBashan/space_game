@@ -85,7 +85,7 @@ class RecordingManager:
             return 0.0
         return round(time.time() - self._start_epoch, 1)
 
-    def start_recording(self, session_id: Optional[str] = None) -> RecordingSession:
+    def start_recording(self, session_id: Optional[str] = None, cyclic: bool = False, interval: str = 'Unlimited') -> RecordingSession:
         """Begin a new recording session."""
         if self._is_recording:
             return self._current_session

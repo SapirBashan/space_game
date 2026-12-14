@@ -179,18 +179,36 @@ class TestComparisonView:
         dataset = self.manager.current_dataset
         test_ids = dataset.get_test_ids()
         if test_ids:
-            self.ref_select.options = test_ids
-            self.comp_select.options = test_ids
+            current_ref = list(self.ref_select.options) if isinstance(self.ref_select.options, list) else list(self.ref_select.options.keys())
+            if current_ref != test_ids:
+                self.ref_select.options = test_ids
+                self.ref_select.update()
+            
+            current_comp = list(self.comp_select.options) if isinstance(self.comp_select.options, list) else list(self.comp_select.options.keys())
+            if current_comp != test_ids:
+                self.comp_select.options = test_ids
+                self.comp_select.update()
+            
             if not self.manager.baseline_test_id or self.manager.baseline_test_id not in test_ids:
                 self.manager.baseline_test_id = test_ids[0]
-                self.ref_select.value = test_ids[0]
+                if self.ref_select.value != test_ids[0]:
+                    self.ref_select.value = test_ids[0]
             if not self.manager.comparison_test_id or self.manager.comparison_test_id not in test_ids:
-                self.manager.comparison_test_id = test_ids[1] if len(test_ids) > 1 else test_ids[0]
-                self.comp_select.value = self.manager.comparison_test_id
+                new_comp = test_ids[1] if len(test_ids) > 1 else test_ids[0]
+                self.manager.comparison_test_id = new_comp
+                if self.comp_select.value != new_comp:
+                    self.comp_select.value = new_comp
+
 
         freqs = dataset.get_common_frequencies()
         if freqs:
-            self.freq_select.options = freqs
+            # Need to handle dictionary vs list in options depending on NiceGUI version
+            current_freqs = list(self.freq_select.options) if isinstance(self.freq_select.options, list) else list(self.freq_select.options.keys())
+            if current_freqs != freqs:
+                self.freq_select.options = freqs
+                self.freq_select.update()
+
+
 
         self._update_cards()
         self._update_diff_curve()
@@ -383,12 +401,17 @@ class TestComparisonView:
             pass
 
     def _handle_ref_change(self, e):
+        if e.value == self.manager.baseline_test_id: return
+        print(f"REF CHANGE: {e.value}")
         self.manager.baseline_test_id = e.value
         self.refresh()
 
     def _handle_comp_change(self, e):
+        if e.value == self.manager.comparison_test_id: return
+        print(f"COMP CHANGE: {e.value}")
         self.manager.comparison_test_id = e.value
         self.refresh()
+
 
     def _handle_freq_change(self, e):
         self.manager.focused_frequency = e.value
