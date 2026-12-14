@@ -1,2 +1,2 @@
 """PSP Radar Diagnostics & Live Monitoring Platform"""
-__version__ = "1.0.3"
+__version__ = "1.0.4"
