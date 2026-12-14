@@ -465,7 +465,7 @@ class AppLayout:
                 with ui.row().classes("top-header dual-top-header"):
                     with ui.row().classes("dual-header-left no-wrap"):
                         with ui.row().classes("dual-header-brand") as self.header_brand:
-                            ui.image("/workspace/visual_diagnostic/radar_diagnostics/app/ui/6419_logo_-_black-removebg.png").classes("dual-header-brand-logo")
+                            ui.image("/static/header_logo.png").classes("dual-header-brand-logo")
                         self.header_page_title = ui.label(
                             self.PAGES[self.current_page_key]["title"]
                         ).classes("header-page-title dual-header-title")
